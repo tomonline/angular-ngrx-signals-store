@@ -1,0 +1,18 @@
+<button (click)="store.load()" [disabled]="store.isLoading()">Reload</button>
+
+@if (store.isLoading()) {
+  <p>Loading…</p>
+}
+
+<!-- @if (store.error() as err) {
+      <p>Error: {{ err }}</p>
+    } -->
+
+<ul>
+  @for (t of store.todos(); track t.id) {
+      <li>
+        <input type="checkbox" [checked]="t.completed" (change)="store.toggleTodo(t.id)" />
+        {{ t.title }}
+      </li>
+  }
+</ul>
